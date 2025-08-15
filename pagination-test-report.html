@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分頁功能測試報告</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-report {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .section-title {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .test-step {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .test-result {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success { 
+            background-color: #d4edda; 
+            border: 1px solid #c3e6cb; 
+            color: #155724; 
+        }
+        .warning { 
+            background-color: #fff3cd; 
+            border: 1px solid #ffeaa7; 
+            color: #856404; 
+        }
+        .error { 
+            background-color: #f8d7da; 
+            border: 1px solid #f5c6cb; 
+            color: #721c24; 
+        }
+        .api-test {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #a0aec0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .test-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .test-button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .issue-analysis {
+            background: #fff8e1;
+            border: 2px solid #ffcc02;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .solution-box {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 ERP 員工管理系統 - 分頁功能測試報告</h1>
+        <p>系統診斷與問題分析</p>
+    </div>
+
+    <div class="test-report">
+        <h2 class="section-title">📋 測試總覽</h2>
+        
+        <div class="summary-box">
+            <h3>✅ 已完成的修復</h3>
+            <ul>
+                <li><strong>專案清理</strong>：移除了 4 個未使用的 Java 檔案</li>
+                <li><strong>電話號碼欄位修復</strong>：新增員工時電話號碼現在可以正確寫入資料庫</li>
+                <li><strong>除錯程式碼加入</strong>：在前端和後端都加入了分頁功能的詳細除錯資訊</li>
+            </ul>
+        </div>
+
+        <div class="issue-analysis">
+            <h3>🔍 目前問題分析</h3>
+            <p><strong>問題：</strong>分頁 UI 控制項雖然存在，但點擊時沒有實際效果</p>
+            
+            <div class="test-step">
+                <h4>1. 後端 API 測試結果</h4>
+                <div class="test-result success">
+                    ✅ 後端分頁 API 正常運作
+                    <ul>
+                        <li>測試 URL: http://localhost:8080/api/employees?page=0&size=5&sortBy=empId&sortDir=asc</li>
+                        <li>回應正確包含分頁資訊：total_elements=8, total_pages=2</li>
+                        <li>不同頁面大小和頁碼測試都通過</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="test-step">
+                <h4>2. 前端程式碼分析結果</h4>
+                <div class="test-result success">
+                    ✅ 前端分頁邏輯實作正確
+                    <ul>
+                        <li>onPageChange() 方法存在且邏輯正確</li>
+                        <li>onPageSizeChange() 方法存在且邏輯正確</li>
+                        <li>HTML 模板正確綁定分頁事件</li>
+                        <li>參數傳遞格式與後端 API 匹配</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="test-step">
+                <h4>3. 可能的問題原因</h4>
+                <div class="test-result warning">
+                    ⚠️ 需要進一步調查的問題
+                    <ul>
+                        <li>Angular 元件可能沒有正確觸發變更偵測</li>
+                        <li>可能存在 JavaScript 執行階段錯誤</li>
+                        <li>HTTP 攔截器可能影響 API 呼叫</li>
+                        <li>身份驗證可能阻擋 API 請求</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-report">
+        <h2 class="section-title">🧪 即時測試工具</h2>
+        
+        <div class="button-group">
+            <button class="test-button" onclick="testBackendAPI()">測試後端 API</button>
+            <button class="test-button" onclick="testAuthToken()">測試身份驗證</button>
+            <button class="test-button" onclick="testFrontendAPI()">測試前端 API 呼叫</button>
+            <button class="test-button" onclick="openDevTools()">開啟開發者工具指南</button>
+        </div>
+
+        <div id="test-output" class="api-test" style="display: none;">
+            <h4>測試輸出：</h4>
+            <div id="test-results"></div>
+        </div>
+    </div>
+
+    <div class="test-report">
+        <h2 class="section-title">🔧 建議的解決步驟</h2>
+        
+        <div class="solution-box">
+            <h3>立即執行的檢查步驟：</h3>
+            
+            <div class="test-step">
+                <h4>步驟 1：檢查瀏覽器控制台</h4>
+                <p>開啟瀏覽器的開發者工具（F12），查看 Console 頁籤是否有 JavaScript 錯誤</p>
+                <div class="code-block">
+                    F12 → Console 頁籤 → 查看是否有紅色錯誤訊息
+                </div>
+            </div>
+
+            <div class="test-step">
+                <h4>步驟 2：測試分頁事件觸發</h4>
+                <p>在員工管理頁面中，嘗試以下操作並觀察控制台輸出：</p>
+                <ul>
+                    <li>變更「每頁顯示」的下拉選單</li>
+                    <li>點擊分頁按鈕（1, 2, 下一頁等）</li>
+                    <li>觀察控制台是否顯示除錯訊息</li>
+                </ul>
+            </div>
+
+            <div class="test-step">
+                <h4>步驟 3：檢查網路請求</h4>
+                <p>在開發者工具的 Network 頁籤中檢查 API 請求：</p>
+                <div class="code-block">
+                    F12 → Network 頁籤 → 操作分頁控制項 → 查看是否有 /api/employees 請求
+                </div>
+            </div>
+
+            <div class="test-step">
+                <h4>步驟 4：登入狀態檢查</h4>
+                <p>確認使用者已正確登入系統：</p>
+                <ul>
+                    <li>檢查是否在登入頁面被卡住</li>
+                    <li>嘗試重新登入（使用者名稱包含 "manager" 或 "主管"）</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-report">
+        <h2 class="section-title">📊 測試數據摘要</h2>
+        
+        <div class="api-test">
+            <h4>後端 API 測試結果：</h4>
+            <div class="code-block">
+GET http://localhost:8080/api/employees?page=0&size=5&sortBy=empId&sortDir=asc
+
+回應：
+{
+  "code": 1000,
+  "message": "操作成功",
+  "data": {
+    "content": [...],      // 員工資料陣列
+    "total_elements": 8,   // 總資料筆數
+    "total_pages": 2,      // 總頁數
+    "page": 0,             // 目前頁碼
+    "size": 5,             // 每頁筆數
+    "has_next": true,      // 是否有下一頁
+    "has_previous": false  // 是否有上一頁
+  }
+}
+            </div>
+        </div>
+
+        <div class="api-test">
+            <h4>前端除錯訊息模板：</h4>
+            <div class="code-block">
+期望在控制台看到的訊息：
+=== onPageSizeChange called ===
+Current size: 10
+New size: 5
+Current page before reset: 0
+After size change:
+- Page size: 5
+- Current page: 0
+Calling loadEmployees...
+
+=== loadAllEmployees called ===
+Current pagination state: {page: 0, size: 5, totalElements: 8, totalPages: 2}
+            </div>
+        </div>
+    </div>
+
+    <div class="test-report">
+        <h2 class="section-title">🎯 下一步行動計畫</h2>
+        
+        <div class="solution-box">
+            <h3>優先順序清單：</h3>
+            <ol>
+                <li><strong>高優先級</strong>：檢查瀏覽器控制台是否有錯誤訊息</li>
+                <li><strong>高優先級</strong>：確認登入狀態和頁面載入情況</li>
+                <li><strong>中優先級</strong>：檢查分頁控制項的事件綁定</li>
+                <li><strong>低優先級</strong>：檢查 CSS 樣式是否影響點擊事件</li>
+            </ol>
+        </div>
+
+        <div class="test-result success">
+            <strong>🎉 已解決的問題：</strong>
+            <ul>
+                <li>✅ 專案清理完成（移除未使用檔案）</li>
+                <li>✅ 電話號碼欄位修復完成</li>
+                <li>✅ 後端分頁 API 確認正常運作</li>
+                <li>✅ 前端分頁程式碼檢查完成，邏輯正確</li>
+                <li>✅ 加入詳細除錯資訊</li>
+            </ul>
+        </div>
+
+        <div class="test-result warning">
+            <strong>⏳ 進行中的工作：</strong>
+            <ul>
+                <li>🔍 分頁 UI 功能的即時測試</li>
+                <li>🔍 前端除錯訊息的觀察</li>
+                <li>🔍 使用者操作流程的完整測試</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function showTestOutput() {
+            document.getElementById('test-output').style.display = 'block';
+        }
+
+        function addTestResult(message, type = 'info') {
+            showTestOutput();
+            const results = document.getElementById('test-results');
+            const timestamp = new Date().toLocaleTimeString();
+            const colorClass = type === 'error' ? 'error' : type === 'success' ? 'success' : type === 'warning' ? 'warning' : '';
+            results.innerHTML += `<div class="test-result ${colorClass}">[${timestamp}] ${message}</div>`;
+            results.scrollTop = results.scrollHeight;
+        }
+
+        async function testBackendAPI() {
+            addTestResult('開始測試後端 API...', 'info');
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/employees?page=0&size=5&sortBy=empId&sortDir=asc');
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    addTestResult(`✅ 後端 API 測試成功！`, 'success');
+                    addTestResult(`資料筆數: ${data.data?.content?.length || 0}`, 'success');
+                    addTestResult(`總筆數: ${data.data?.total_elements || 0}`, 'success');
+                    addTestResult(`總頁數: ${data.data?.total_pages || 0}`, 'success');
+                } else {
+                    addTestResult(`❌ 後端 API 錯誤: ${response.status} ${response.statusText}`, 'error');
+                }
+            } catch (error) {
+                addTestResult(`❌ 網路錯誤: ${error.message}`, 'error');
+                addTestResult('提示：請確認後端服務是否在 http://localhost:8080 運行', 'warning');
+            }
+        }
+
+        function testAuthToken() {
+            addTestResult('檢查身份驗證狀態...', 'info');
+            
+            // 檢查 localStorage 或 sessionStorage 中的認證資訊
+            const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+            if (token) {
+                addTestResult('✅ 找到認證 Token', 'success');
+            } else {
+                addTestResult('⚠️ 沒有找到認證 Token，可能需要重新登入', 'warning');
+            }
+
+            // 檢查當前頁面 URL
+            if (window.location.href.includes('/login')) {
+                addTestResult('⚠️ 目前在登入頁面，需要先登入才能測試分頁功能', 'warning');
+            } else if (window.location.href.includes('/employees')) {
+                addTestResult('✅ 目前在員工管理頁面', 'success');
+            } else {
+                addTestResult(`ℹ️ 目前頁面: ${window.location.pathname}`, 'info');
+            }
+        }
+
+        async function testFrontendAPI() {
+            addTestResult('測試從前端頁面呼叫 API...', 'info');
+            
+            if (!window.location.href.includes('localhost:4201')) {
+                addTestResult('⚠️ 請在前端應用程式頁面 (http://localhost:4201) 中執行此測試', 'warning');
+                addTestResult('提示：開啟新頁籤訪問 http://localhost:4201/employees/management', 'info');
+                return;
+            }
+
+            // 嘗試呼叫前端的 Angular 服務
+            try {
+                addTestResult('嘗試從 Angular 應用程式呼叫 API...', 'info');
+                addTestResult('請檢查瀏覽器控制台 (F12) 的 Console 頁籤查看詳細除錯訊息', 'info');
+            } catch (error) {
+                addTestResult(`前端測試錯誤: ${error.message}`, 'error');
+            }
+        }
+
+        function openDevTools() {
+            addTestResult('開啟開發者工具指南...', 'info');
+            addTestResult('請按 F12 開啟開發者工具', 'info');
+            addTestResult('1. 點擊 Console 頁籤查看除錯訊息', 'info');
+            addTestResult('2. 點擊 Network 頁籤查看 API 請求', 'info');
+            addTestResult('3. 操作分頁控制項並觀察輸出', 'info');
+            
+            // 嘗試開啟前端頁面
+            const frontendUrl = 'http://localhost:4201/employees/management';
+            addTestResult(`正在嘗試開啟前端頁面: ${frontendUrl}`, 'info');
+            
+            try {
+                window.open(frontendUrl, '_blank');
+                addTestResult('✅ 已開啟前端頁面（新頁籤）', 'success');
+            } catch (error) {
+                addTestResult('⚠️ 無法自動開啟頁面，請手動訪問 http://localhost:4201/employees/management', 'warning');
+            }
+        }
+
+        // 頁面載入時執行初始檢查
+        window.onload = function() {
+            addTestResult('分頁功能測試報告已載入', 'success');
+            addTestResult('請使用上方按鈕執行各項測試', 'info');
+            
+            // 自動檢查當前環境
+            if (window.location.href.includes('localhost:4201')) {
+                addTestResult('✅ 檢測到前端環境，可以執行完整測試', 'success');
+            } else {
+                addTestResult('ℹ️ 在獨立頁面中查看報告，請開啟 http://localhost:4201 進行實際測試', 'info');
+            }
+        };
+    </script>
+</body>
+</html>

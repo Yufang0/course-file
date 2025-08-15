@@ -1,0 +1,5 @@
+MSSQL_2022 管理員密碼 Systex_YF93
+25005962EVE\MSSQLSERVER_2022
+
+MySQL 管理員密碼 Systex2004/8/18
+User User8/18
